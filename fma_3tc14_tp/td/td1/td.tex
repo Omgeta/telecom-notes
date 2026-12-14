@@ -13,15 +13,62 @@
 \raggedright
 \footnotesize
 \begin{center}
-{\normalsize{\textbf{\mytitle}}} \\
-{\footnotesize{\mydate\hspace{2pt}\textemdash\hspace{2pt}\myauthor}}
+	{\normalsize{\textbf{\mytitle}}} \\
+	{\footnotesize{\mydate\hspace{2pt}\textemdash\hspace{2pt}\myauthor}}
 \end{center}
-\setlist{topsep=-1em, itemsep=-1em, parsep=2em}
+\setlist[enumerate,1]{label=1.\arabic*, leftmargin=*, itemsep=0.75em}
+\setlist[enumerate,2]{label=\arabic*., leftmargin=*, topsep=0.25em, itemsep=0pt}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                      Begin                         %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{enumerate}
-  \item 
+	\item \textbf{Random experiments}
+	\begin{enumerate}
+		\item $\Omega = \{1, 2, 3, 4, 5, 6\}$
+		\item $\Omega = \{TH, HT, HH, TT\}$
+		\item $\Omega = \{0,1,2,\ldots\}$
+		\item $\Omega = [0,\infty)$
+	\end{enumerate}
+
+	\item \textbf{Birthdays}\par
+	For independent, uniform birthdays over 365 days,
+	$\displaystyle \Pr(\text{all distinct}) =
+	\frac{365!}{(365-n)!\,365^n}$ for $n\le 365$, and $0$ otherwise
+
+	\item \textbf{Apples}
+	\begin{enumerate}
+		\item $\Pr(A\cap P)=0.2\Pr(A)=0.1\Pr(P)$
+		\item $\Pr(A\cup P)=\Pr(A)+\Pr(P)-\Pr(A\cap P)$
+		\item $\Pr(P)=2\Pr(A)$, so $0.7=2.8\Pr(A)$, giving $\Pr(A)=0.25$ and $\Pr(P)=0.50$
+	\end{enumerate}
+
+	\item \textbf{Bike or bus}
+	\begin{enumerate}
+		\item $\Pr(V\mid B)=0.9$, $\Pr(V\mid B^c)=0.6$, $\Pr(B)=p$
+		\item $\Pr(V)=0.9p+0.6(1-p)=0.6+0.3p$
+		\item $p=(0.72-0.6)/0.3=0.4$
+		\item $\Pr(B\mid V)=0.9(0.4)/0.72=1/2$
+		\item $\Pr(B\mid V^c)=0.1(0.4)/0.28=1/7$
+	\end{enumerate}
+
+	\item \textbf{Vaccination}\par
+	$\Pr(\text{death}\mid\text{vaccinated})=0.60(0.10)/0.90=1/15\approx6.67\%$
+
+	\item \textbf{Bertrand's box paradox}\par
+	One of the three equally likely gold drawers is in box C, so the probability is $1/3$
+
+	\item \textbf{Disease test}\par
+	$\Pr(\text{disease}\mid +)
+	=\frac{0.98(0.01)}{0.98(0.01)+0.01(0.99)}=\frac{98}{197}\approx49.75\%$
+
+	\item \textbf{Advent calendar}
+	\begin{enumerate}
+		\item Let $D$, $M$, and $F$ denote dark, milk, and filled
+		$\Pr(D)=1/3$, $\Pr(M\cap F)=1/4$, $\Pr(M\mid F)=1/2$
+		\item $\Pr(F\mid M)=(1/4)/(2/3)=3/8$
+		\item $\Pr(F)=(1/4)/(1/2)=1/2$
+		\item $\Pr(F\mid D)=(1/2-1/4)/(1/3)=3/4$
+	\end{enumerate}
 \end{enumerate}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                       End                          %

@@ -1,0 +1,118 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+
+\input{preamble}
+\input{letterfonts}
+
+\newcommand{\mytitle}{FMA\_3TC14\_TP Travail Dirigé 4}
+\newcommand{\myauthor}{github/omgeta}
+\newcommand{\mydate}{AU 25-26 S1}
+
+\begin{document}
+\raggedright
+\footnotesize
+\begin{center}
+	{\normalsize{\textbf{\mytitle}}} \\
+	{\footnotesize{\mydate\hspace{2pt}\textemdash\hspace{2pt}\myauthor}}
+\end{center}
+\setlist[enumerate,1]{label=4.\arabic*, leftmargin=*, itemsep=0.75em}
+\setlist[enumerate,2]{label=\arabic*., leftmargin=*, topsep=0.25em, itemsep=0pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      Begin                         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}
+	\item \textbf{Minimum of two exponentials}\par
+	$\Pr(Z>z)=e^{-\alpha z}e^{-\beta z}$ for $z\ge0$, so $Z\sim\operatorname{Exp}(\alpha+\beta)$
+
+	\item \textbf{Affine transformation}\par
+	$Y\sim\operatorname{Unif}([b,b+a])$, with density $1/a$ on that interval
+
+	\item \textbf{Sum of independent Poisson variables}\par
+	$X+Y\sim\operatorname{Pois}(\alpha+\beta)$
+
+	\item \textbf{Memorylessness of the exponential distribution}\par
+	$\Pr(X>t+s\mid X>t)=e^{-\lambda(t+s)}/e^{-\lambda t}=e^{-\lambda s}$
+
+	\item \textbf{Not seven}
+	\begin{enumerate}
+		\item $\Pr(S=s)=(6-|s-7|)/36$ for $s=2,\ldots,12$
+		\item $\mathbb E[S]=7$ by symmetry
+		\item $\tau\sim\operatorname{Geom}(1/6)$ on $\{1,2,\ldots\}$, so $\mathbb E[\tau]=6$
+		\item Given $\tau=k$, each of the first $k-1$ sums has mean $\mathbb E[S\mid S\ne7]=7$,
+		so $\mathbb E[G]=7(6-1)=35$
+		\item While still playing, $\mathbb E[X_{n+1}\mid X_n=i]=(5/6)(i+7)$
+		\item Roll while the total is below 35 and stop at 35 or above
+		\par The expected change from rolling is $(35-i)/6$ and the total increases until a 7 ends the game,
+		so this rule takes all the positive expected changes and skips the negative ones
+	\end{enumerate}
+
+	\item \textbf{Coin tosses}
+	\begin{enumerate}
+		\item $S_k\sim\operatorname{Bin}(k,p)$
+		\item $S_k$ depends only on $X_1,\ldots,X_k$, which are jointly independent of $X_{k+1}$
+		\item For $\Pr(S_k=m)>0$, $\Pr(S_{k+1}=\ell\mid S_k=m)
+		=(1-p)\mathbf 1_{\{\ell=m\}}+p\mathbf 1_{\{\ell=m+1\}}$
+		\item Conditioning on the next toss gives
+		$\Pr(S_{k+1}=m)=p\Pr(S_k=m-1)+(1-p)\Pr(S_k=m)$
+		\item $\{S_{k+1}\ge n+1\}$ is the disjoint union of $\{S_k\ge n+1\}$ and $\{S_k=n,X_{k+1}=1\}$,
+		giving $\Pr(S_{k+1}\ge n+1)=\Pr(S_k\ge n+1)+p\Pr(S_k=n)$
+		\item $P_1=\Pr(S_{2n-1}\ge n)$ and $P_2=\Pr(S_{2n}\ge n+1)+\frac12\Pr(S_{2n}=n)$
+		\item Applying parts 4 and 5 gives
+		$P_1-P_2=\frac12[(1-p)\Pr(S_{2n-1}=n)-p\Pr(S_{2n-1}=n-1)]$
+		\item Both terms inside the brackets equal $\binom{2n-1}{n}[p(1-p)]^n$,
+		using $\binom{2n-1}{n}=\binom{2n-1}{n-1}$, so $P_1=P_2$
+	\end{enumerate}
+
+	\item \textbf{Polar coordinates}
+	\begin{enumerate}
+		\item Taking $\Theta\in[0,2\pi)$, the sector area gives
+		$F_{R,\Theta}(r,\theta)=r^2\theta/(2\pi)$ for $0\le r\le1$ and $0\le\theta\le2\pi$
+		\par Below either lower endpoint the CDF is zero, and above each upper endpoint it stays at the endpoint value
+		\item Yes, since $F_{R,\Theta}(r,\theta)=F_R(r)F_\Theta(\theta)$
+		\item $f_R(r)=2r$ on $[0,1]$, and $\Theta\sim\operatorname{Unif}([0,2\pi))$
+		\item Draw independent $U,V\sim\operatorname{Unif}([0,1])$ and return
+		$\sqrt U(\cos(2\pi V),\sin(2\pi V))$
+	\end{enumerate}
+
+	\item \textbf{Triangle}
+	\begin{enumerate}
+		\item The area is $XY/2$
+		\item $\mathbb E[XY/2]=\mathbb E[X]\mathbb E[Y]/2=1/8$
+		\item $D=\{(x,y)\in[0,1]^2:xy\le1/4\}$
+		\item $\Pr(XY/2\le1/8)=\frac14+\int_{1/4}^1\frac1{4x}\,dx=(1+\ln4)/4$
+	\end{enumerate}
+
+	\pagebreak
+	\item \textbf{Castor and Pollux}
+	\begin{enumerate}
+		\item In minutes after noon, $\Pr(|X-Y|\le10)=1-(50/60)^2=11/36$
+		\item $W=\min\{10,\max(0,Y-X)\}$
+		\item Point masses $\Pr(W=0)=1/2$ and $\Pr(W=10)=25/72$,
+		with density $(60-w)/3600$ on $0<w<10$
+		\item $\mathbb E[W]=\int_0^{10}\Pr(Y-X>w)\,dw
+		=\int_0^{10}\frac{(60-w)^2}{7200}\,dw=455/108$ minutes
+		\item Given a meeting, $W$ has mass $1/2$ at $0$ and density $(60-w)/1100$ on $0<w<10$
+	\end{enumerate}
+
+	\item \textbf{Poisson process}
+	\begin{enumerate}
+		\item $T_n\sim\operatorname{Gamma}(n,\lambda)$ with rate $\lambda$
+		\item $N\sim\operatorname{Pois}(\lambda t)$, counting arrivals up to $t$ with $T_0=0$
+	\end{enumerate}
+
+	\item \textbf{Uniform distributions}
+	\begin{enumerate}
+		\item The triangle $x\le y$ has area $1/2$, so the probability is $1/2$
+		\item $\Pr(U=X)=\Pr(X\le Y)=1/2$
+		\item For $0\le z\le1$, $F_U(z)=1-(1-z)^2$ and $F_V(z)=z^2$
+		\item Integrating the survival functions gives $\mathbb E[U]=1/3$ and $\mathbb E[V]=2/3$
+		\item Set $s_0=0$ and $s_i=\sum_{j=1}^i p_j$, then $[s_{i-1},s_i]$ has probability $p_i$
+		\item Draw $X$ uniformly and return $x_i$ for the smallest $i$ with $X\le s_i$
+	\end{enumerate}
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       End                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}

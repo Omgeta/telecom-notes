@@ -1,0 +1,53 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+
+\input{preamble}
+\input{letterfonts}
+
+\newcommand{\mytitle}{FMA\_3TC14\_TP Travail Dirigé 2}
+\newcommand{\myauthor}{github/omgeta}
+\newcommand{\mydate}{AU 25-26 S1}
+
+\begin{document}
+\raggedright
+\footnotesize
+\begin{center}
+	{\normalsize{\textbf{\mytitle}}} \\
+	{\footnotesize{\mydate\hspace{2pt}\textemdash\hspace{2pt}\myauthor}}
+\end{center}
+\setlist[enumerate,1]{label=2.\arabic*, leftmargin=*, itemsep=0.75em}
+\setlist[enumerate,2]{label=\arabic*., leftmargin=*, topsep=0.25em, itemsep=0pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      Begin                         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}
+	\item \textbf{Multiple-choice test}\par
+	$X\sim\operatorname{Bin}(10,1/4)$, so
+	$\Pr(X\ge5)=\sum_{k=5}^{10}\binom{10}{k}(1/4)^k(3/4)^{10-k}\approx7.81\%$
+
+	\item \textbf{Cauchy distribution}
+	\begin{enumerate}
+		\item $X=d\tan\theta$, so $F_X(x)=\frac12+\frac1\pi\arctan(x/d)$
+		\item $f_X(x)=F_X'(x)=\frac{d}{\pi(d^2+x^2)}$
+	\end{enumerate}
+
+	\item \textbf{Normal distribution}
+	\begin{enumerate}
+		\item $Y=2m-X\sim\mathcal N(m,\sigma^2)$ by symmetry about $m$
+		\item $Z=(X-m)/\sigma\sim\mathcal N(0,1)$
+	\end{enumerate}
+
+	\item \textbf{Random vector}
+	\begin{enumerate}
+		\item The half-plane $x>y$ contains half the Gaussian integral, so $c=(2\pi/2)^{-1}=1/\pi$
+		\item $f>0$ on $\{(x,y):x>y\}$, with closed support $\{(x,y):x\ge y\}$
+		\item With $\varphi$ and $\Phi$ the standard normal density and CDF, integration gives
+		$f_X(x)=2\varphi(x)\Phi(x)$ and $f_Y(y)=2\varphi(y)[1-\Phi(y)]$
+	\end{enumerate}
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       End                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}

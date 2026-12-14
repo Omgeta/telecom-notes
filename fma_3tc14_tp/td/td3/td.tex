@@ -1,0 +1,110 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[a4paper, margin=1in]{geometry}
+
+\input{preamble}
+\input{letterfonts}
+
+\newcommand{\mytitle}{FMA\_3TC14\_TP Travail Dirigé 3}
+\newcommand{\myauthor}{github/omgeta}
+\newcommand{\mydate}{AU 25-26 S1}
+
+\begin{document}
+\raggedright
+\footnotesize
+\begin{center}
+	{\normalsize{\textbf{\mytitle}}} \\
+	{\footnotesize{\mydate\hspace{2pt}\textemdash\hspace{2pt}\myauthor}}
+\end{center}
+\setlist[enumerate,1]{label=3.\arabic*, leftmargin=*, itemsep=0.75em}
+\setlist[enumerate,2]{label=\arabic*., leftmargin=*, topsep=0.25em, itemsep=0pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                      Begin                         %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}
+	\item \textbf{Means of common distributions}
+	\begin{enumerate}
+		\item Bernoulli $\quad p$
+		\item Binomial $\quad np$
+		\item Geometric on $\{1,2,\ldots\}$ $\quad 1/p$ for $p>0$
+		\item Poisson $\quad \lambda$
+		\item Uniform $\quad (a+b)/2$
+		\item Exponential $\quad 1/\lambda$
+		\item Normal $\quad m$
+		\item Cauchy $\quad$ Undefined
+	\end{enumerate}
+
+	\item \textbf{Variances of common distributions}
+	\begin{enumerate}
+		\item Bernoulli $\quad p(1-p)$
+		\item Binomial $\quad np(1-p)$
+		\item Geometric $\quad (1-p)/p^2$ for $p>0$
+		\item Poisson $\quad \lambda$
+		\item Uniform $\quad (b-a)^2/12$
+		\item Exponential $\quad 1/\lambda^2$
+		\item Normal $\quad \sigma^2$
+	\end{enumerate}
+
+	\item \textbf{Dice game}
+	\begin{enumerate}
+		\item $X_n$ is uniform on $\{1,2,3,4,5,6\}$
+		\item $\{N=k\}=\{X_k\in\{1,6\}\}\cap\bigcap_{j=1}^{k-1}\{X_j\notin\{1,6\}\}$
+		\item $N\sim\operatorname{Geom}(1/3)$
+		\item $\mathbb E[N]=3$
+		\item $X_N\in\{1,6\}$
+		\item $\Pr(X_N=1)=\sum_{k\ge1}\Pr(X_k=1,\ X_j\notin\{1,6\}\text{ for }j<k)$ by conditioning on $N$
+		\item $\Pr(X_N=1)=\frac16\sum_{k\ge1}(2/3)^{k-1}=1/2$, so $\Pr(X_N=6)=1/2$
+		\item $G_6=X_N$, so $\mathbb E[G_6]=(1+6)/2=7/2$
+		\item $N\sim\operatorname{Geom}(1/2)$ and $X_N$ is uniform on $\{1,5,6\}$
+		\item $G_5=X_N$ under this rule, so $\mathbb E[G_5]=(1+5+6)/3=4$
+		\item The final roll is uniform on the stopping faces, giving
+		$\mathbb E[G_4]=4$, $\mathbb E[G_3]=19/5$, $\mathbb E[G_2]=7/2$
+		\item Stop on 4 or higher, or stop on 5 or higher, with a forced stop on 1 in either case
+		\item With the cost, $\mathbb E[G_6-N]=7/2-3=1/2$
+		\item For threshold $i$, $\mathbb E[N]=6/(8-i)$, so the net means for $i=5,4,3,2$ are
+		$2,5/2,13/5,5/2$ respectively, with the best rule stopping on 3 or higher or on 1
+	\end{enumerate}
+
+	\item \textbf{Rayleigh distribution}
+	\begin{enumerate}
+		\item $f\ge0$ and $\int_0^\infty xe^{-x^2/2}\,dx=[-e^{-x^2/2}]_0^\infty=1$
+		\item $m=\mathbb E[X]=\int_0^\infty x^2e^{-x^2/2}\,dx
+		=\int_0^\infty e^{-x^2/2}\,dx=\sqrt{\pi/2}$ by parts
+		\item $\Pr(X\ge m)=e^{-m^2/2}=e^{-\pi/4}$
+		\item $F_Y(y)=1-e^{-y/2}$ for $y\ge0$, so $f_Y(y)=\frac12e^{-y/2}\mathbf 1_{\{y\ge0\}}$
+		\item $\Pr(|X-m|\ge1)=1-e^{-(m-1)^2/2}+e^{-(m+1)^2/2}\approx0.111$
+		\item $\operatorname{Var}(X)=\mathbb E[Y]-m^2=2-\pi/2\approx0.429$, above the probability in part 5
+	\end{enumerate}
+
+	\item \textbf{Gamma distribution}\par
+	$\mathbb E[X^k]=\Gamma(a+k)/(\lambda^k\Gamma(a))$ for $k=1,2$ by substituting $t=\lambda x$,
+	so $\mathbb E[X]=a/\lambda$ and $\operatorname{Var}(X)=a/\lambda^2$
+
+	\item \textbf{Cereal cards}
+	\begin{enumerate}
+		\item $X\sim\operatorname{Bernoulli}(p_j)$ with $p_j=(c-j)/c$
+		\item For independent packs, $N_j\sim\operatorname{Geom}(p_j)$
+		\item With $q_j=1-p_j$, $\mathbb E[N_j]=p_j\sum_{k\ge1}kq_j^{k-1}
+		=p_j/(1-q_j)^2=c/(c-j)$
+		\item $N_{\mathrm{total}}=\sum_{j=0}^{c-1}N_j$
+		\item $\mathbb E[N_{\mathrm{total}}]=\sum_{j=0}^{c-1}c/(c-j)$
+	\end{enumerate}
+
+	\item \textbf{Exponential distribution}
+	\begin{enumerate}
+		\item Differentiating the CDF gives $f_X(x)=\lambda e^{-\lambda x}\mathbf 1_{\{x\ge0\}}$
+		\item $\mathbb E[X]=\int_0^\infty x\lambda e^{-\lambda x}\,dx
+		=[-xe^{-\lambda x}]_0^\infty+\int_0^\infty e^{-\lambda x}\,dx=1/\lambda$
+		\item For $y\ge0$, $F_Y(y)=\Pr(U\ge e^{-\lambda y})=1-e^{-\lambda y}$, and it is zero below $0$,
+		so $Y\sim\operatorname{Exp}(\lambda)$
+		\item Draw $u$ uniformly, redraw if $u=0$, and return $-\ln(u)/\lambda$
+		\item $\mathbb E[Z]=a\lambda\int_0^\infty e^{-(\lambda-1)x}\,dx
+		=a\lambda/(\lambda-1)$ for $\lambda>1$ and $+\infty$ otherwise
+		\item $F_Z(z)=0$ for $z<a$ and $F_Z(z)=F_X(\ln(z/a))=1-(a/z)^\lambda$ for $z\ge a$
+	\end{enumerate}
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       End                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}
