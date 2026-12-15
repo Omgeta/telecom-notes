@@ -3,11 +3,30 @@
 \usepackage[a4paper, margin=1in]{geometry}
 
 \input{preamble}
-\input{letterfonts}
 
 \newcommand{\mytitle}{FMA\_3TC14\_TP Travail Dirigé 2}
 \newcommand{\myauthor}{github/omgeta}
 \newcommand{\mydate}{AU 25-26 S1}
+
+\newcommand{\RR}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{R}}{\mathbb{R}^{#1}}}}
+\newcommand{\NN}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{N}}{\mathbb{N}^{#1}}}}
+\newcommand{\ZZ}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{Z}}{\mathbb{Z}^{#1}}}}
+\newcommand{\PP}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{P}}{\mathbb{P}^{#1}}}}
+\renewcommand{\Pr}{\PP}
+\newcommand{\SB}{\mathcal{B}}
+\newcommand{\SC}{\mathcal{C}}
+\newcommand{\SE}{\mathcal{E}}
+\newcommand{\SG}{\mathcal{G}}
+\newcommand{\SN}{\mathcal{N}}
+\newcommand{\SP}{\mathcal{P}}
+\newcommand{\SU}{\mathcal{U}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
 
 \begin{document}
 \raggedright
@@ -23,28 +42,91 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{enumerate}
 	\item \textbf{Multiple-choice test}\par
-	$X\sim\operatorname{Bin}(10,1/4)$, so
-	$\Pr(X\ge5)=\sum_{k=5}^{10}\binom{10}{k}(1/4)^k(3/4)^{10-k}\approx7.81\%$
+
+	      Let $X \sim \SB(10, \frac{1}{4})$
+
+	      \begin{align*}
+		      \Pr(X \geq 5) & = \sum^10_{k=5}\binom{10}{k}(\frac{1}{4})^k(\frac{3}{4})^{10-k} \\
+		                    & \approx 7.81\%
+	      \end{align*}
 
 	\item \textbf{Cauchy distribution}
-	\begin{enumerate}
-		\item $X=d\tan\theta$, so $F_X(x)=\frac12+\frac1\pi\arctan(x/d)$
-		\item $f_X(x)=F_X'(x)=\frac{d}{\pi(d^2+x^2)}$
-	\end{enumerate}
+
+	      Let $\theta \sim \SU([-\frac{\pi}{2}, \frac{\pi}{2}])$ and note $\tan \theta =  \frac{x}{d} \implies x = d\tan \theta$
+
+	      \begin{enumerate}
+		      \item
+		            \begin{align*}
+			            F_X(x) & = \Pr(d\tan\theta \leq x)                                                     \\
+			                   & = \Pr(\tan \theta \leq x/d)\;\text{ since $d > 0$}                            \\
+			                   & = \Pr(\theta \leq \tan^{-1} \frac{x}{d})                                      \\
+			                   & = F_{\theta}(\tan^{-1} \frac{x}{d})                                           \\
+			                   & = \frac{\tan^{-1} \frac{x}{d} + \frac{\pi}{2}}{\frac{\pi}{2} + \frac{\pi}{2}} \\
+			                   & = \frac{1}{2} + \frac{1}{\pi}\tan^{-1} \frac{x}{d} \implies X \sim \SC(d)
+		            \end{align*}
+
+		      \item
+		            \begin{align*}
+			            f_X(x) & = F_X'(x)                                               \\
+			                   & = \frac{1}{\pi} \frac{\frac{1}{d}}{1 + \frac{x^2}{d^2}} \\
+			                   & = \frac{d}{\pi(d^2 + x^2)}
+		            \end{align*}
+	      \end{enumerate}
 
 	\item \textbf{Normal distribution}
-	\begin{enumerate}
-		\item $Y=2m-X\sim\mathcal N(m,\sigma^2)$ by symmetry about $m$
-		\item $Z=(X-m)/\sigma\sim\mathcal N(0,1)$
-	\end{enumerate}
+	      \begin{enumerate}
+		      \item
+		            \begin{align*}
+			            Y = -X + 2m \implies f_Y(y) & = \frac{1}{|-1|}f_X(\frac{y-2m}{-1})                               \\
+			                                        & = f_X(2m-y)                                                        \\
+			                                        & = \frac{1}{\sigma\sqrt{2\pi}}e^{- \frac{(2m - y - m)^2}{2\sigma^2}} \\
+			                                        & = \frac{1}{\sigma\sqrt{2\pi}}e^{- \frac{(y - m)^2}{2\sigma^2}}      \\
+			            \implies Y \sim \SN(m, \sigma^2)
+		            \end{align*}
+
+		      \item
+		            \begin{align*}
+			            Z = \frac{1}{\sigma} X - \frac{m}{\sigma} \implies f_Z(z) & = \frac{1}{|\frac{1}{\sigma}|}f_X(\frac{z+\frac{m}{\sigma}}{\frac{1}{\sigma}})  \\
+			                                                                      & = \sigma f_X(\sigma z + m)                                                      \\
+			                                                                      & = \sigma \frac{1}{\sigma\sqrt{2\pi}}e^{- \frac{(\sigma z + m - m)^2}{2\sigma^2}} \\
+			                                                                      & = \frac{1}{\sqrt{2\pi}}e^{- \frac{z^2}{2}}                                       \\
+			            \implies Z \sim \SN(0, 1)
+		            \end{align*}
+
+	      \end{enumerate}
+
+	      \pagebreak
 
 	\item \textbf{Random vector}
-	\begin{enumerate}
-		\item The half-plane $x>y$ contains half the Gaussian integral, so $c=(2\pi/2)^{-1}=1/\pi$
-		\item $f>0$ on $\{(x,y):x>y\}$, with closed support $\{(x,y):x\ge y\}$
-		\item With $\varphi$ and $\Phi$ the standard normal density and CDF, integration gives
-		$f_X(x)=2\varphi(x)\Phi(x)$ and $f_Y(y)=2\varphi(y)[1-\Phi(y)]$
-	\end{enumerate}
+	      \begin{enumerate}
+		      \item Condition is $f_{X,Y} \geq 0$ and $\int \int_{\RR^2} f_{X,Y} = 1$
+
+		            \begin{align*}
+			            \int\int_{x > y} ce^{-\frac{x^2 + y^2}{2}} dx\; dy                                 & = 1                                                     \\
+			            \frac{c}{2} \int \int_{\RR^2} e^{- \frac{x^2 + y^2}{2}} dx \; dy                   & = 1 \;\text{ by symmetry}                               \\
+			            \frac{c}{2} \int_{\RR} e^{- \frac{x^2}{2}} dx \; \int_{\RR} e^{- \frac{y^2}{2}} dy & = 1                                                     \\
+			            \frac{c}{2} \sqrt{2\pi} \sqrt{2\pi}                                                & = 1 \;\text{by knowing sum of normal distribution is 1} \\
+			            c                                                                                  & = \frac{1}{\pi}
+		            \end{align*}
+
+		      \item The density is positive on $\{(x,y)\in\RR^2:x>y\}$, with closed support $\{(x,y)\in\RR^2:x\geq y\}$
+
+		      \item
+		            \begin{align*}
+			            f_{XY}(x, y) & = \frac{1}{\pi}e^{- \frac{x^2 + y^2}{2}}1_{x>y}
+		            \end{align*}
+
+		            \begin{align*}
+			            f_{X}(x) & = \int_{\RR} f_{XY}(x, y) \;dy                                             \\
+			                     & = \frac{1}{\pi} e^{-\frac{x^2}{2}} \int^x_{-\infty} e^{-\frac{y^2}{2}}\;dy \\
+			                     & = \frac{1}{\pi} e^{- \frac{x^2}{2}} \cdot \sqrt{2\pi} \Phi(x)              \\
+			                     & = \sqrt{\frac{2}{\pi}} e^{- \frac{x^2}{2}} \Phi(x)                         \\[0.5em]
+			            f_{Y}(y) & = \int_{\RR} f_{XY}(x, y) \;dx                                             \\
+			                     & = \frac{1}{\pi} e^{-\frac{y^2}{2}} \int^\infty_{y} e^{-\frac{x^2}{2}}\;dx  \\
+			                     & = \frac{1}{\pi} e^{- \frac{y^2}{2}} \cdot \sqrt{2\pi} (1 - \Phi(y))        \\
+			                     & = \sqrt{\frac{2}{\pi}} e^{- \frac{y^2}{2}} (1 - \Phi(y))
+		            \end{align*}
+	      \end{enumerate}
 \end{enumerate}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                       End                          %

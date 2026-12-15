@@ -1,6 +1,11 @@
 \usepackage[utf8]{inputenc}
 \usepackage[mathscr]{euscript}
 \usepackage{amssymb,amsmath,amsthm,amsfonts}
+
+% Use a top-aligned math block so the first row can share an item label.
+\RenewDocumentEnvironment{align*}{+b}
+  {\leavevmode\ensuremath{\begin{aligned}[t]#1\end{aligned}}}
+  {}
 \usepackage[shortlabels]{enumitem}
 \usepackage{multicol,multirow}
 \usepackage{lipsum}

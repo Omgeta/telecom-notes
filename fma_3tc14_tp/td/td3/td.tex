@@ -3,11 +3,30 @@
 \usepackage[a4paper, margin=1in]{geometry}
 
 \input{preamble}
-\input{letterfonts}
 
 \newcommand{\mytitle}{FMA\_3TC14\_TP Travail Dirigé 3}
 \newcommand{\myauthor}{github/omgeta}
 \newcommand{\mydate}{AU 25-26 S1}
+
+\newcommand{\RR}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{R}}{\mathbb{R}^{#1}}}}
+\newcommand{\NN}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{N}}{\mathbb{N}^{#1}}}}
+\newcommand{\ZZ}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{Z}}{\mathbb{Z}^{#1}}}}
+\newcommand{\PP}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{P}}{\mathbb{P}^{#1}}}}
+\renewcommand{\Pr}{\PP}
+\newcommand{\SB}{\mathcal{B}}
+\newcommand{\SC}{\mathcal{C}}
+\newcommand{\SE}{\mathcal{E}}
+\newcommand{\SG}{\mathcal{G}}
+\newcommand{\SN}{\mathcal{N}}
+\newcommand{\SP}{\mathcal{P}}
+\newcommand{\SU}{\mathcal{U}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
 
 \begin{document}
 \raggedright
@@ -23,85 +42,178 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{enumerate}
 	\item \textbf{Means of common distributions}
-	\begin{enumerate}
-		\item Bernoulli $\quad p$
-		\item Binomial $\quad np$
-		\item Geometric on $\{1,2,\ldots\}$ $\quad 1/p$ for $p>0$
-		\item Poisson $\quad \lambda$
-		\item Uniform $\quad (a+b)/2$
-		\item Exponential $\quad 1/\lambda$
-		\item Normal $\quad m$
-		\item Cauchy $\quad$ Undefined
-	\end{enumerate}
+	      \begin{enumerate}
+		      \item For $X\sim\SB(p)$, $\E[X]=0(1-p)+1p=p$
+		      \item Write $X=\sum_{j=1}^n B_j$ with $B_j\sim\SB(p)$, so $\E[X]=\sum_{j=1}^n\E[B_j]=np$
+		      \item For $X\sim\SG(p)$, let $q=1-p$ with $p>0$
+
+		            \begin{align*}
+			            \E[X] & =p\sum_{k\ge1} kq^{k-1}=\frac{p}{(1-q)^2}=\frac1p
+		            \end{align*}
+
+		            At $p=0$, a success never occurs
+		      \item \begin{align*}
+			            \E[X] & =e^{-\lambda}\sum_{k\ge1}k\frac{\lambda^k}{k!}
+			            =\lambda e^{-\lambda}\sum_{j\ge0}\frac{\lambda^j}{j!}=\lambda
+		            \end{align*}
+		      \item $\E[X]=\frac{1}{b-a}\int_a^b x\,\dd x=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}{2}$
+		      \item \begin{align*}
+			            \E[X] & =\int_0^\infty x\lambda e^{-\lambda x}\,\dd x
+			            =[-xe^{-\lambda x}]_0^\infty+\int_0^\infty e^{-\lambda x}\,\dd x
+			            =\frac1\lambda
+		            \end{align*}
+		      \item Write $X=m+\sigma Z$ with $Z\sim\SN(0,1)$. By symmetry $\E[Z]=0$, so $\E[X]=m$
+		      \item For $X\sim\SC(d)$, the positive part of the mean diverges
+
+		            \begin{align*}
+			            \int_0^\infty x\frac{d}{\pi(d^2+x^2)}\,\dd x
+			             & =\lim_{M\to\infty}\frac{d}{2\pi}\log\left(1+\frac{M^2}{d^2}\right)=+\infty
+		            \end{align*}
+
+		            Symmetry gives the same divergence for the negative part, so the mean is undefined
+	      \end{enumerate}
 
 	\item \textbf{Variances of common distributions}
-	\begin{enumerate}
-		\item Bernoulli $\quad p(1-p)$
-		\item Binomial $\quad np(1-p)$
-		\item Geometric $\quad (1-p)/p^2$ for $p>0$
-		\item Poisson $\quad \lambda$
-		\item Uniform $\quad (b-a)^2/12$
-		\item Exponential $\quad 1/\lambda^2$
-		\item Normal $\quad \sigma^2$
-	\end{enumerate}
+	      \begin{enumerate}
+		      \item Since $X^2=X$ for Bernoulli, $\Var(X)=p-p^2=p(1-p)$
+		      \item For $X=\sum_{j=1}^n B_j$ with independent Bernoulli trials, $\Var(X)=\sum_j\Var(B_j)=np(1-p)$
+		      \item With $q=1-p$ and $p>0$, differentiate the geometric series twice
+		            \begin{align*}
+			            \E[X(X-1)] & =pq\sum_{k\ge2} k(k-1)q^{k-2}=\frac{2q}{p^2} \\
+			            \Var(X)    & =\E[X(X-1)]+\E[X]-\E[X]^2
+			            =\frac{2q+p-1}{p^2}=\frac{1-p}{p^2}
+		            \end{align*}
+		      \item \begin{align*}
+			            \E[X(X-1)] & =e^{-\lambda}\sum_{k\ge2}\frac{\lambda^k}{(k-2)!}
+			            =\lambda^2                                                     \\
+			            \Var(X)    & =\lambda^2+\lambda-\lambda^2=\lambda
+		            \end{align*}
+		      \item \begin{align*}
+			            \E[X^2] & =\frac{1}{b-a}\int_a^b x^2\,\dd x=\frac{a^2+ab+b^2}{3} \\
+			            \Var(X) & =\frac{a^2+ab+b^2}{3}-\left(\frac{a+b}{2}\right)^2
+			            =\frac{(b-a)^2}{12}
+		            \end{align*}
+		      \item \begin{align*}
+			            \E[X^2] & =[-x^2e^{-\lambda x}]_0^\infty+2\int_0^\infty xe^{-\lambda x}\,\dd x
+			            =\frac{2}{\lambda^2}                                                           \\
+			            \Var(X) & =\frac{2}{\lambda^2}-\frac{1}{\lambda^2}=\frac{1}{\lambda^2}
+		            \end{align*}
+		      \item For $Z=(X-m)/\sigma$, let $\phi$ be the standard normal density
+
+		            \begin{align*}
+			            \E[Z^2] & =-\int_{\R} z\phi'(z)\,\dd z
+			            =[-z\phi(z)]_{-\infty}^{\infty}+\int_{\R}\phi(z)\,\dd z=1 \\
+			            \Var(X) & =\sigma^2\Var(Z)=\sigma^2
+		            \end{align*}
+	      \end{enumerate}
+
+	      \pagebreak
 
 	\item \textbf{Dice game}
-	\begin{enumerate}
-		\item $X_n$ is uniform on $\{1,2,3,4,5,6\}$
-		\item $\{N=k\}=\{X_k\in\{1,6\}\}\cap\bigcap_{j=1}^{k-1}\{X_j\notin\{1,6\}\}$
-		\item $N\sim\operatorname{Geom}(1/3)$
-		\item $\mathbb E[N]=3$
-		\item $X_N\in\{1,6\}$
-		\item $\Pr(X_N=1)=\sum_{k\ge1}\Pr(X_k=1,\ X_j\notin\{1,6\}\text{ for }j<k)$ by conditioning on $N$
-		\item $\Pr(X_N=1)=\frac16\sum_{k\ge1}(2/3)^{k-1}=1/2$, so $\Pr(X_N=6)=1/2$
-		\item $G_6=X_N$, so $\mathbb E[G_6]=(1+6)/2=7/2$
-		\item $N\sim\operatorname{Geom}(1/2)$ and $X_N$ is uniform on $\{1,5,6\}$
-		\item $G_5=X_N$ under this rule, so $\mathbb E[G_5]=(1+5+6)/3=4$
-		\item The final roll is uniform on the stopping faces, giving
-		$\mathbb E[G_4]=4$, $\mathbb E[G_3]=19/5$, $\mathbb E[G_2]=7/2$
-		\item Stop on 4 or higher, or stop on 5 or higher, with a forced stop on 1 in either case
-		\item With the cost, $\mathbb E[G_6-N]=7/2-3=1/2$
-		\item For threshold $i$, $\mathbb E[N]=6/(8-i)$, so the net means for $i=5,4,3,2$ are
-		$2,5/2,13/5,5/2$ respectively, with the best rule stopping on 3 or higher or on 1
-	\end{enumerate}
+	      \begin{enumerate}
+		      \item The die is fair, so $\Pr(X_n=j)=1/6$ for $j=1,\ldots,6$, hence $X_n\sim\SU(\{1,2,3,4,5,6\})$
+		      \item The first $k-1$ rolls must continue and roll $k$ must stop, so $\{N=k\}=\{X_k\in\{1,6\}\}\cap\bigcap_{j=1}^{k-1}\{X_j\notin\{1,6\}\}$
+		      \item By independence, $\Pr(N=k)=(2/3)^{k-1}(2/6)$, so $N\sim\SG(1/3)$
+		      \item Using the geometric mean from 3.1, $\E[N]=1/(1/3)=3$
+		      \item The rule stops only on 1 or 6, so $X_N\in\{1,6\}$
+		      \item \begin{align*}
+			            \Pr(X_N=1) & =\sum_{k\ge1}\Pr(X_N=1,N=k)                               \\
+			                       & =\sum_{k\ge1}\Pr(X_k=1,\ X_j\notin\{1,6\}\text{ for }j<k)
+		            \end{align*}
+		      \item \begin{align*}
+			            \Pr(X_N=1) & = \frac16\sum_{k\ge1}(2/3)^{k-1}    \\
+			                       & = \frac12\implies\Pr(X_N=6)=\frac12
+		            \end{align*}
+		      \item $G_6=X_N$, so $\E[G_6]=(1+6)/2=7/2$
+		      \item There are three stopping faces, so $N\sim\SG(1/2)$.
+		            For each $j\in\{1,5,6\}$, $\Pr(X_N=j)=\frac16\sum_{k\ge1}(1/2)^{k-1}=1/3$, so $X_N\sim\SU(\{1,5,6\})$
+		      \item $G_5=X_N$ under this rule, so $\E[G_5]=(1+5+6)/3=4$
+		      \item For threshold $i$, each of the $8-i$ stopping faces has the same chance of being rolled first
+
+		            \begin{align*}
+			            \E[G_4] & =(1+4+5+6)/4=4       \\
+			            \E[G_3] & =(1+3+4+5+6)/5=19/5  \\
+			            \E[G_2] & =(1+2+3+4+5+6)/6=7/2
+		            \end{align*}
+		      \item The largest mean is 4, reached at thresholds 4 and 5. Stop at either threshold or on the forced stopping face 1
+		      \item With the cost, $\E[G_6-N]=7/2-3=1/2$
+		      \item The per-roll stopping probability is $(8-i)/6$, so $\E[N]=6/(8-i)$
+
+		            \begin{align*}
+			            \E[G_5-N] & =4-2=2         \\
+			            \E[G_4-N] & =4-3/2=5/2     \\
+			            \E[G_3-N] & =19/5-6/5=13/5 \\
+			            \E[G_2-N] & =7/2-1=5/2
+		            \end{align*}
+
+		            The largest net mean, including threshold 6, is $13/5$. Stop on 1 or any roll of 3 or higher
+	      \end{enumerate}
+
+	      \pagebreak
 
 	\item \textbf{Rayleigh distribution}
-	\begin{enumerate}
-		\item $f\ge0$ and $\int_0^\infty xe^{-x^2/2}\,dx=[-e^{-x^2/2}]_0^\infty=1$
-		\item $m=\mathbb E[X]=\int_0^\infty x^2e^{-x^2/2}\,dx
-		=\int_0^\infty e^{-x^2/2}\,dx=\sqrt{\pi/2}$ by parts
-		\item $\Pr(X\ge m)=e^{-m^2/2}=e^{-\pi/4}$
-		\item $F_Y(y)=1-e^{-y/2}$ for $y\ge0$, so $f_Y(y)=\frac12e^{-y/2}\mathbf 1_{\{y\ge0\}}$
-		\item $\Pr(|X-m|\ge1)=1-e^{-(m-1)^2/2}+e^{-(m+1)^2/2}\approx0.111$
-		\item $\operatorname{Var}(X)=\mathbb E[Y]-m^2=2-\pi/2\approx0.429$, above the probability in part 5
-	\end{enumerate}
+	      \begin{enumerate}
+		      \item $f\ge0$ and $\int_0^\infty xe^{-x^2/2}\,\dd x=[-e^{-x^2/2}]_0^\infty=1$
+		      \item \begin{align*}
+			            m=\E[X] & = \int_0^\infty x^2 e^{-x^2/2}\,\dd x                 \\
+			                    & = \int_0^\infty e^{-x^2/2}\,\dd x\quad\text{by parts} \\
+			                    & = \sqrt{\frac{\pi}{2}}
+		            \end{align*}
+		      \item $\Pr(X\ge m)=\int_m^\infty xe^{-x^2/2}\,\dd x=[-e^{-x^2/2}]_m^\infty=e^{-\pi/4}$
+		      \item For $y\ge0$, $F_Y(y)=\Pr(X\le\sqrt y)=1-e^{-y/2}$ by part 3, and $F_Y(y)=0$ for $y<0$. Differentiating gives $f_Y(y)=\frac12e^{-y/2}\ind_{\{y\ge0\}}$
+		      \item \begin{align*}
+			            \Pr(|X-m|\ge1) & =\Pr(X\le m-1)+\Pr(X\ge m+1)                 \\
+			                           & =1-e^{-(m-1)^2/2}+e^{-(m+1)^2/2}\approx0.111
+		            \end{align*}
+		      \item Part 4 gives $Y\sim\SE(1/2)$, so $\Var(X)=\E[Y]-m^2=2-\pi/2$. Chebyshev gives $\Pr(|X-m|\ge1)\le\Var(X)/1^2\approx0.429$, and $0.111\le0.429$
+	      \end{enumerate}
 
-	\item \textbf{Gamma distribution}\par
-	$\mathbb E[X^k]=\Gamma(a+k)/(\lambda^k\Gamma(a))$ for $k=1,2$ by substituting $t=\lambda x$,
-	so $\mathbb E[X]=a/\lambda$ and $\operatorname{Var}(X)=a/\lambda^2$
+	\item \textbf{Gamma distribution}
+
+	      For $t=\lambda x$:
+
+	      \begin{align*}
+		      \E[X^k]
+		              & =\frac{\lambda^a}{\Gamma(a)}\int_0^\infty x^{a+k-1}e^{-\lambda x}\,\dd x   \\
+		              & =\frac{\Gamma(a+k)}{\lambda^k\Gamma(a)}                                    \\
+		      \E[X]   & =\frac{a}{\lambda},\qquad \E[X^2]=\frac{a(a+1)}{\lambda^2}                 \\
+		      \Var(X) & =\frac{a(a+1)}{\lambda^2}-\left(\frac a\lambda\right)^2=\frac a{\lambda^2}
+	      \end{align*}
 
 	\item \textbf{Cereal cards}
-	\begin{enumerate}
-		\item $X\sim\operatorname{Bernoulli}(p_j)$ with $p_j=(c-j)/c$
-		\item For independent packs, $N_j\sim\operatorname{Geom}(p_j)$
-		\item With $q_j=1-p_j$, $\mathbb E[N_j]=p_j\sum_{k\ge1}kq_j^{k-1}
-		=p_j/(1-q_j)^2=c/(c-j)$
-		\item $N_{\mathrm{total}}=\sum_{j=0}^{c-1}N_j$
-		\item $\mathbb E[N_{\mathrm{total}}]=\sum_{j=0}^{c-1}c/(c-j)$
-	\end{enumerate}
+	      \begin{enumerate}
+		      \item Of the $c$ equally likely cards, $c-j$ are new. Thus $\Pr(X=1)=p_j=(c-j)/c$ and $X\sim\SB(p_j)$
+		      \item The first $k-1$ packs must repeat a card and pack $k$ must give a new card. Independence gives $\Pr(N_j=k)=(1-p_j)^{k-1}p_j$, so $N_j\sim\SG(p_j)$
+		      \item Let $q_j=1-p_j$
+
+		            \begin{align*}
+			            \E[N_j] & = p_j\sum_{k\ge1}kq_j^{k-1}           \\
+			                    & = \frac{p_j}{(1-q_j)^2}=\frac{c}{c-j}
+		            \end{align*}
+		      \item Collecting the full set requires one transition from $j$ to $j+1$ cards for each $j$, so $N_{\mathrm{total}}=\sum_{j=0}^{c-1}N_j$
+		      \item By linearity, $\E[N_{\mathrm{total}}]=\sum_{j=0}^{c-1}\E[N_j]=\sum_{j=0}^{c-1}c/(c-j)$
+	      \end{enumerate}
+
+	      \pagebreak
 
 	\item \textbf{Exponential distribution}
-	\begin{enumerate}
-		\item Differentiating the CDF gives $f_X(x)=\lambda e^{-\lambda x}\mathbf 1_{\{x\ge0\}}$
-		\item $\mathbb E[X]=\int_0^\infty x\lambda e^{-\lambda x}\,dx
-		=[-xe^{-\lambda x}]_0^\infty+\int_0^\infty e^{-\lambda x}\,dx=1/\lambda$
-		\item For $y\ge0$, $F_Y(y)=\Pr(U\ge e^{-\lambda y})=1-e^{-\lambda y}$, and it is zero below $0$,
-		so $Y\sim\operatorname{Exp}(\lambda)$
-		\item Draw $u$ uniformly, redraw if $u=0$, and return $-\ln(u)/\lambda$
-		\item $\mathbb E[Z]=a\lambda\int_0^\infty e^{-(\lambda-1)x}\,dx
-		=a\lambda/(\lambda-1)$ for $\lambda>1$ and $+\infty$ otherwise
-		\item $F_Z(z)=0$ for $z<a$ and $F_Z(z)=F_X(\ln(z/a))=1-(a/z)^\lambda$ for $z\ge a$
-	\end{enumerate}
+	      \begin{enumerate}
+		      \item For $x>0$, $F_X^{\prime}(x)=\frac{\dd}{\dd x}(1-e^{-\lambda x})=\lambda e^{-\lambda x}$. For $x<0$, $F_X$ is constant, so a density is $f_X(x)=\lambda e^{-\lambda x}\ind_{\{x\ge0\}}$
+		      \item \begin{align*}
+			            \E[X] & = \int_0^\infty x\lambda e^{-\lambda x}\,\dd x                    \\
+			                  & = [-xe^{-\lambda x}]_0^\infty+\int_0^\infty e^{-\lambda x}\,\dd x \\
+			                  & = \frac1\lambda
+		            \end{align*}
+		      \item For $y\ge0$, $F_Y(y)=\Pr(-\ln(U)/\lambda\le y)=\Pr(U\ge e^{-\lambda y})=1-e^{-\lambda y}$, and it is zero below $0$,
+		            so $Y\sim\SE(\lambda)$
+		      \item Draw $u$ uniformly, redraw if $u=0$, and return $-\ln(u)/\lambda$
+		      \item \begin{align*}
+			            \E[Z] & = \int_0^\infty ae^x\lambda e^{-\lambda x}\,\dd x                                        \\
+			                  & = a\lambda\int_0^\infty e^{-(\lambda-1)x}\,\dd x                                         \\
+			                  & = \begin{cases}\dfrac{a\lambda}{\lambda-1},&\lambda>1\\+\infty,&0<\lambda\le1\end{cases}
+		            \end{align*}
+		      \item Since $X\ge0$, $Z\ge a$, so $F_Z(z)=0$ for $z<a$. For $z\ge a$, $F_Z(z)=\Pr(ae^X\le z)=F_X(\ln(z/a))=1-(a/z)^\lambda$
+	      \end{enumerate}
 \end{enumerate}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                       End                          %

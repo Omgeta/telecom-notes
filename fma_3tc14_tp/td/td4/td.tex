@@ -3,11 +3,30 @@
 \usepackage[a4paper, margin=1in]{geometry}
 
 \input{preamble}
-\input{letterfonts}
 
 \newcommand{\mytitle}{FMA\_3TC14\_TP Travail Dirigé 4}
 \newcommand{\myauthor}{github/omgeta}
 \newcommand{\mydate}{AU 25-26 S1}
+
+\newcommand{\RR}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{R}}{\mathbb{R}^{#1}}}}
+\newcommand{\NN}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{N}}{\mathbb{N}^{#1}}}}
+\newcommand{\ZZ}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{Z}}{\mathbb{Z}^{#1}}}}
+\newcommand{\PP}[1][]{\ensuremath{\ifstrempty{#1}{\mathbb{P}}{\mathbb{P}^{#1}}}}
+\renewcommand{\Pr}{\PP}
+\newcommand{\SB}{\mathcal{B}}
+\newcommand{\SC}{\mathcal{C}}
+\newcommand{\SE}{\mathcal{E}}
+\newcommand{\SG}{\mathcal{G}}
+\newcommand{\SN}{\mathcal{N}}
+\newcommand{\SP}{\mathcal{P}}
+\newcommand{\SU}{\mathcal{U}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
 
 \begin{document}
 \raggedright
@@ -22,93 +41,193 @@
 %                      Begin                         %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{enumerate}
-	\item \textbf{Minimum of two exponentials}\par
-	$\Pr(Z>z)=e^{-\alpha z}e^{-\beta z}$ for $z\ge0$, so $Z\sim\operatorname{Exp}(\alpha+\beta)$
+	\item \textbf{Minimum of two exponentials}
 
-	\item \textbf{Affine transformation}\par
-	$Y\sim\operatorname{Unif}([b,b+a])$, with density $1/a$ on that interval
+	Let $Z=\min(X,Y)$. For $z\geq0$:
+	\begin{align*}
+		\Pr(Z>z)&=\Pr(X>z,Y>z)\\
+		&=e^{-\alpha z}e^{-\beta z}=e^{-(\alpha+\beta)z}
+	\end{align*}
+	This is the survival function of $\SE(\alpha+\beta)$
 
-	\item \textbf{Sum of independent Poisson variables}\par
-	$X+Y\sim\operatorname{Pois}(\alpha+\beta)$
+	\item \textbf{Affine transformation}
 
-	\item \textbf{Memorylessness of the exponential distribution}\par
-	$\Pr(X>t+s\mid X>t)=e^{-\lambda(t+s)}/e^{-\lambda t}=e^{-\lambda s}$
+	Since $a>0$, $F_Y(y)=\Pr(X\leq(y-b)/a)$
+	\begin{align*}
+		F_Y(y)&=\begin{cases}
+		0,&y<b\\
+		(y-b)/a,&b\leq y\leq b+a\\
+		1,&y>b+a
+		\end{cases}
+	\end{align*}
+	The density is $1/a$ on $[b,b+a]$ and zero outside, so $Y\sim\SU([b,b+a])$
+
+	\item \textbf{Sum of independent Poisson variables}
+
+	For $n\geq0$, independence gives
+	\begin{align*}
+		\Pr(X+Y=n)&=\sum_{k=0}^n\Pr(X=k)\Pr(Y=n-k)\\
+		&=\frac{e^{-(\alpha+\beta)}}{n!}\sum_{k=0}^n\binom nk\alpha^k\beta^{n-k}\\
+		&=e^{-(\alpha+\beta)}\frac{(\alpha+\beta)^n}{n!}
+	\end{align*}
+	Thus $X+Y\sim\SP(\alpha+\beta)$
+
+	\item \textbf{Memorylessness of the exponential distribution}
+
+	For $s,t\geq0$, $\{X>t+s\}\subseteq\{X>t\}$, so
+	\begin{align*}
+		\Pr(X>t+s\mid X>t)&=\frac{\Pr(X>t+s)}{\Pr(X>t)}\\
+		&=\frac{e^{-\lambda(t+s)}}{e^{-\lambda t}}=e^{-\lambda s}
+	\end{align*}
 
 	\item \textbf{Not seven}
 	\begin{enumerate}
-		\item $\Pr(S=s)=(6-|s-7|)/36$ for $s=2,\ldots,12$
-		\item $\mathbb E[S]=7$ by symmetry
-		\item $\tau\sim\operatorname{Geom}(1/6)$ on $\{1,2,\ldots\}$, so $\mathbb E[\tau]=6$
-		\item Given $\tau=k$, each of the first $k-1$ sums has mean $\mathbb E[S\mid S\ne7]=7$,
-		so $\mathbb E[G]=7(6-1)=35$
-		\item While still playing, $\mathbb E[X_{n+1}\mid X_n=i]=(5/6)(i+7)$
-		\item Roll while the total is below 35 and stop at 35 or above
-		\par The expected change from rolling is $(35-i)/6$ and the total increases until a 7 ends the game,
-		so this rule takes all the positive expected changes and skips the negative ones
+		\item Of the 36 ordered outcomes, $s-1$ sum to $s$ for $2\leq s\leq7$, and $13-s$ for $7\leq s\leq12$
+		\[
+			\Pr(S=s)=\frac{6-|s-7|}{36},\qquad s=2,\ldots,12
+		\]
+		\item Each die has mean $(1+2+\cdots+6)/6=7/2$, so $\E[S]=7$
+		\item Since $\Pr(S=7)=1/6$, independence gives $\Pr(\tau=k)=(5/6)^{k-1}/6$
+		Hence $\tau\sim\SG(1/6)$ and $\E[\tau]=6$
+		\item The conditional distribution of $S$ given $S\ne7$ is symmetric about 7, so its mean is 7
+		Given $\tau=k$, the first $k-1$ sums have this conditional law, giving
+		\begin{align*}
+			\E[G\mid\tau=k]&=7(k-1)\\
+			\E[G]&=7(\E[\tau]-1)=35
+		\end{align*}
+		\item While still playing at total $i$, a 7 gives zero, and otherwise the expected total is $i+7$
+		\[
+			\E[X_{n+1}\mid X_n=i]=\tfrac16\cdot0+\tfrac56(i+7)
+		\]
+		\item The expected gain from another roll is $(35-i)/6$. Roll below 35 and stop at 35 or above
+		\par On each surviving path the total increases, so the positive expected increments precede any negative ones. The threshold rule takes all positive expected increments available on that path
 	\end{enumerate}
 
+	\pagebreak
 	\item \textbf{Coin tosses}
 	\begin{enumerate}
-		\item $S_k\sim\operatorname{Bin}(k,p)$
-		\item $S_k$ depends only on $X_1,\ldots,X_k$, which are jointly independent of $X_{k+1}$
-		\item For $\Pr(S_k=m)>0$, $\Pr(S_{k+1}=\ell\mid S_k=m)
-		=(1-p)\mathbf 1_{\{\ell=m\}}+p\mathbf 1_{\{\ell=m+1\}}$
-		\item Conditioning on the next toss gives
-		$\Pr(S_{k+1}=m)=p\Pr(S_k=m-1)+(1-p)\Pr(S_k=m)$
-		\item $\{S_{k+1}\ge n+1\}$ is the disjoint union of $\{S_k\ge n+1\}$ and $\{S_k=n,X_{k+1}=1\}$,
-		giving $\Pr(S_{k+1}\ge n+1)=\Pr(S_k\ge n+1)+p\Pr(S_k=n)$
-		\item $P_1=\Pr(S_{2n-1}\ge n)$ and $P_2=\Pr(S_{2n}\ge n+1)+\frac12\Pr(S_{2n}=n)$
-		\item Applying parts 4 and 5 gives
-		$P_1-P_2=\frac12[(1-p)\Pr(S_{2n-1}=n)-p\Pr(S_{2n-1}=n-1)]$
-		\item Both terms inside the brackets equal $\binom{2n-1}{n}[p(1-p)]^n$,
-		using $\binom{2n-1}{n}=\binom{2n-1}{n-1}$, so $P_1=P_2$
+		\item $S_k$ counts successes in $k$ independent Bernoulli trials, so $S_k\sim\SB(k,p)$
+		\item $S_k$ is a function of $X_1,\ldots,X_k$, which are jointly independent of $X_{k+1}$
+		\item Given $S_k=m$, $S_{k+1}=m+X_{k+1}$. If $\Pr(S_k=m)>0$, independence gives
+		\begin{align*}
+			\Pr(S_{k+1}=\ell\mid S_k=m)
+			&=(1-p)\ind_{\{\ell=m\}}+p\ind_{\{\ell=m+1\}}
+		\end{align*}
+		\item To end at $m$, start at $m-1$ and get heads, or start at $m$ and get tails. These alternatives are disjoint, so
+		\begin{align*}
+			\Pr(S_{k+1}=m)&=p\Pr(S_k=m-1)+(1-p)\Pr(S_k=m)
+		\end{align*}
+		\item Reach $n+1$ by already having at least $n+1$ heads or by having exactly $n$ and getting heads next
+		\begin{align*}
+			\Pr(S_{k+1}\geq n+1)&=\Pr(S_k\geq n+1)+p\Pr(S_k=n)
+		\end{align*}
+		\item Game 1 needs at least $n$ heads. Game 2 wins with more than $n$ heads and wins half the time on a tie
+		\begin{align*}
+			P_1&=\Pr(S_{2n-1}\geq n)\\
+			P_2&=\Pr(S_{2n}\geq n+1)+\tfrac12\Pr(S_{2n}=n)
+		\end{align*}
+		\item Let $a=\Pr(S_{2n-1}=n)$, $b=\Pr(S_{2n-1}=n-1)$ and $c=\Pr(S_{2n-1}\geq n+1)$
+		\begin{align*}
+			P_1&=c+a\\
+			P_2&=c+pa+\tfrac12[pb+(1-p)a]\quad\text{by parts 4 and 5}\\
+			P_1-P_2&=\tfrac12[(1-p)a-pb]
+		\end{align*}
+		\item By the binomial mass formula,
+		\begin{align*}
+			(1-p)a&=\binom{2n-1}{n}p^n(1-p)^n\\
+			pb&=\binom{2n-1}{n-1}p^n(1-p)^n
+		\end{align*}
+		The binomial coefficients are equal, so $P_1=P_2$
+
 	\end{enumerate}
 
 	\item \textbf{Polar coordinates}
 	\begin{enumerate}
-		\item Taking $\Theta\in[0,2\pi)$, the sector area gives
-		$F_{R,\Theta}(r,\theta)=r^2\theta/(2\pi)$ for $0\le r\le1$ and $0\le\theta\le2\pi$
-		\par Below either lower endpoint the CDF is zero, and above each upper endpoint it stays at the endpoint value
-		\item Yes, since $F_{R,\Theta}(r,\theta)=F_R(r)F_\Theta(\theta)$
-		\item $f_R(r)=2r$ on $[0,1]$, and $\Theta\sim\operatorname{Unif}([0,2\pi))$
-		\item Draw independent $U,V\sim\operatorname{Unif}([0,1])$ and return
-		$\sqrt U(\cos(2\pi V),\sin(2\pi V))$
+		\item Taking $\Theta\in[0,2\pi)$, the sector of radius $r$ and angle $\theta$ has area $r^2\theta/2$
+		\[
+			F_{R,\Theta}(r,\theta)=\frac{r^2\theta/2}{\pi}=\frac{r^2\theta}{2\pi}
+		\]
+		for $0\leq r\leq1$ and $0\leq\theta\leq2\pi$. Below either lower endpoint the CDF is zero. Above each upper endpoint, use that endpoint value
+		\item Taking $\theta=2\pi$ or $r=1$ gives $F_R(r)=r^2$ and $F_\Theta(\theta)=\theta/(2\pi)$ on their ranges. Their product equals the joint CDF, so $R$ and $\Theta$ are independent
+		\item Differentiating gives $f_R(r)=2r$ on $[0,1]$ and $f_\Theta(\theta)=1/(2\pi)$ on $[0,2\pi)$, so $\Theta\sim\SU([0,2\pi))$
+		\item Draw independent $U,V\sim\SU([0,1])$. Since $\Pr(\sqrt U\leq r)=r^2$ and $2\pi V$ is uniform in angle, return $\sqrt U(\cos(2\pi V),\sin(2\pi V))$
 	\end{enumerate}
 
 	\item \textbf{Triangle}
 	\begin{enumerate}
-		\item The area is $XY/2$
-		\item $\mathbb E[XY/2]=\mathbb E[X]\mathbb E[Y]/2=1/8$
-		\item $D=\{(x,y)\in[0,1]^2:xy\le1/4\}$
-		\item $\Pr(XY/2\le1/8)=\frac14+\int_{1/4}^1\frac1{4x}\,dx=(1+\ln4)/4$
+		\item The perpendicular sides have lengths $X$ and $Y$, so the area is $A=XY/2$
+		\item By independence, $\E[A]=\E[X]\E[Y]/2=(1/2)^2/2=1/8$
+		\item $A\leq1/8\iff XY\leq1/4$, so $D=\{(x,y)\in[0,1]^2:xy\leq1/4\}$
+		\item For $x\leq1/4$, all $y\in[0,1]$ qualify. For $x>1/4$, only $0\leq y\leq1/(4x)$ qualify
+		\begin{align*}
+			\Pr(A\leq1/8)&=\int_0^{1/4}1\,\dd x+\int_{1/4}^1\frac{1}{4x}\,\dd x
+			=\frac{1+\ln4}{4}
+		\end{align*}
 	\end{enumerate}
 
 	\pagebreak
 	\item \textbf{Castor and Pollux}
 	\begin{enumerate}
-		\item In minutes after noon, $\Pr(|X-Y|\le10)=1-(50/60)^2=11/36$
-		\item $W=\min\{10,\max(0,Y-X)\}$
-		\item Point masses $\Pr(W=0)=1/2$ and $\Pr(W=10)=25/72$,
-		with density $(60-w)/3600$ on $0<w<10$
-		\item $\mathbb E[W]=\int_0^{10}\Pr(Y-X>w)\,dw
-		=\int_0^{10}\frac{(60-w)^2}{7200}\,dw=455/108$ minutes
-		\item Given a meeting, $W$ has mass $1/2$ at $0$ and density $(60-w)/1100$ on $0<w<10$
+		\item Measure time in minutes after noon. The two regions where $|X-Y|>10$ are triangles of leg 50 in a square of side 60, so
+		\[
+			\Pr(|X-Y|\leq10)=1-\frac{2(50^2/2)}{60^2}=\frac{11}{36}
+		\]
+		\item Taking the wait to be zero if Pollux has already arrived, Castor waits for the positive arrival delay, capped at 10 minutes
+		\[
+			W=\min\{10,\max(0,Y-X)\}
+		\]
+		\item $W=0$ when $Y\leq X$, of probability $1/2$ by symmetry. $W=10$ when $Y-X\geq10$, of probability $50^2/(2\cdot60^2)=25/72$
+		For $0<w<10$, the triangle above $y=x+w$ gives
+		\begin{align*}
+			\Pr(W>w)&=\frac{(60-w)^2}{7200}\\
+			f_W(w)&=-\frac{\dd}{\dd w}\Pr(W>w)=\frac{60-w}{3600}
+		\end{align*}
+		\item Integrating the survival function gives
+		\begin{align*}
+			\E[W]&=\int_0^{10}\frac{(60-w)^2}{7200}\,\dd w
+			=\frac{60^3-50^3}{21600}=\frac{455}{108}\text{ minutes}
+		\end{align*}
+		\item Let $M=\{|X-Y|\leq10\}$. By symmetry, $\Pr(W=0\mid M)=1/2$. Every $0<W<10$ implies $M$, so the conditional density is
+		\[
+			f_{W\mid M}(w)=\frac{(60-w)/3600}{11/36}=\frac{60-w}{1100},\qquad 0<w<10
+		\]
+		There is no mass at 10 given $M$, since $Y-X=10$ has probability zero
 	\end{enumerate}
 
 	\item \textbf{Poisson process}
 	\begin{enumerate}
-		\item $T_n\sim\operatorname{Gamma}(n,\lambda)$ with rate $\lambda$
-		\item $N\sim\operatorname{Pois}(\lambda t)$, counting arrivals up to $t$ with $T_0=0$
+		\item $X_i\sim\Gamma(1,\lambda)$. More explicitly, $f_{T_1}(u)=\lambda e^{-\lambda u}$ for $u>0$, and convolution gives
+		\begin{align*}
+			f_{T_{n+1}}(u)&=\int_0^u\frac{\lambda^n v^{n-1}e^{-\lambda v}}{(n-1)!}\lambda e^{-\lambda(u-v)}\,\dd v\\
+			&=\frac{\lambda^{n+1}u^ne^{-\lambda u}}{n!}
+		\end{align*}
+		Thus $T_n\sim\Gamma(n,\lambda)$ by induction, with rate $\lambda$
+		\item For $n\geq1$, condition on the time $u$ of the $n$th arrival and require the next waiting time to exceed $t-u$
+		\begin{align*}
+			\Pr(N=n)&=\int_0^t f_{T_n}(u)e^{-\lambda(t-u)}\,\dd u\\
+			&=e^{-\lambda t}\frac{\lambda^n}{(n-1)!}\int_0^t u^{n-1}\,\dd u
+			=e^{-\lambda t}\frac{(\lambda t)^n}{n!}
+		\end{align*}
+		Also $\Pr(N=0)=\Pr(X_1>t)=e^{-\lambda t}$, so $N\sim\SP(\lambda t)$
 	\end{enumerate}
 
 	\item \textbf{Uniform distributions}
 	\begin{enumerate}
-		\item The triangle $x\le y$ has area $1/2$, so the probability is $1/2$
-		\item $\Pr(U=X)=\Pr(X\le Y)=1/2$
-		\item For $0\le z\le1$, $F_U(z)=1-(1-z)^2$ and $F_V(z)=z^2$
-		\item Integrating the survival functions gives $\mathbb E[U]=1/3$ and $\mathbb E[V]=2/3$
-		\item Set $s_0=0$ and $s_i=\sum_{j=1}^i p_j$, then $[s_{i-1},s_i]$ has probability $p_i$
-		\item Draw $X$ uniformly and return $x_i$ for the smallest $i$ with $X\le s_i$
+		\item The triangle $x\leq y$ occupies half the unit square, so the probability is $1/2$
+		\item $U=X$ exactly when $X\leq Y$, giving $\Pr(U=X)=1/2$ by part 1
+		\item For $0\leq z\leq1$, independence gives
+		\begin{align*}
+			F_U(z)&=1-\Pr(X>z,Y>z)=1-(1-z)^2\\
+			F_V(z)&=\Pr(X\leq z,Y\leq z)=z^2
+		\end{align*}
+		Both CDFs are zero below 0 and one above 1
+		\item Integrate the survival functions on $[0,1]$
+		\begin{align*}
+			\E[U]&=\int_0^1(1-z)^2\,\dd z=1/3\\
+			\E[V]&=\int_0^1(1-z^2)\,\dd z=2/3
+		\end{align*}
+		\item Set $s_0=0$ and $s_i=\sum_{j=1}^i p_j$. The interval $[s_{i-1},s_i]$ has length $s_i-s_{i-1}=p_i$, equal to its uniform probability
+		\item Draw $X$ uniformly on $(0,1)$ and return $x_i$ for the smallest $i$ with $X\leq s_i$. This returns $x_i$ on $(s_{i-1},s_i]$, of probability $p_i$
 	\end{enumerate}
 \end{enumerate}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
